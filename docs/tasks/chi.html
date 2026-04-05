@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>Chi — 個人 AI 第二大腦</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Denevrove's Notes"/><meta property="og:title" content="Chi — 個人 AI 第二大腦"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Chi — 個人 AI 第二大腦"/><meta name="twitter:description" content="Chi — 個人 AI 第二大腦 狀態：🟢 核心穩健。偉迅+萊泀整理完成。收尾：A6 雙向連結補完、C2 Dataview 擴展、B7 MCP 建立日期：2026-03-31 最後體檢：2026-04-03 相關文件：vault-redesign 願景 Chi — 取自 CLAMP《Chobits》的ちぃ。 一開始是白紙，什麼都不懂，只能靠你一句一句教。 慢慢地，她學會記住你說的每一件事、整理你丟給她的每一份資料、在你需要的時候找到答案。 她只屬於你一個人，所有記憶都存在本地，不上雲，不外流。 這個系統就是 Chi 的雛型——專屬於你的 AI 第二大腦。 一句話定義 丟任何東西給 Chi —..."/><meta property="og:description" content="Chi — 個人 AI 第二大腦 狀態：🟢 核心穩健。偉迅+萊泀整理完成。收尾：A6 雙向連結補完、C2 Dataview 擴展、B7 MCP 建立日期：2026-03-31 最後體檢：2026-04-03 相關文件：vault-redesign 願景 Chi — 取自 CLAMP《Chobits》的ちぃ。 一開始是白紙，什麼都不懂，只能靠你一句一句教。 慢慢地，她學會記住你說的每一件事、整理你丟給她的每一份資料、在你需要的時候找到答案。 她只屬於你一個人，所有記憶都存在本地，不上雲，不外流。 這個系統就是 Chi 的雛型——專屬於你的 AI 第二大腦。 一句話定義 丟任何東西給 Chi —..."/><meta property="og:image:alt" content="Chi — 個人 AI 第二大腦 狀態：🟢 核心穩健。偉迅+萊泀整理完成。收尾：A6 雙向連結補完、C2 Dataview 擴展、B7 MCP 建立日期：2026-03-31 最後體檢：2026-04-03 相關文件：vault-redesign 願景 Chi — 取自 CLAMP《Chobits》的ちぃ。 一開始是白紙，什麼都不懂，只能靠你一句一句教。 慢慢地，她學會記住你說的每一件事、整理你丟給她的每一份資料、在你需要的時候找到答案。 她只屬於你一個人，所有記憶都存在本地，不上雲，不外流。 這個系統就是 Chi 的雛型——專屬於你的 AI 第二大腦。 一句話定義 丟任何東西給 Chi —..."/><meta property="twitter:domain" content="brumaire.github.io"/><meta property="og:url" content="https://brumaire.github.io/docs/tasks/chi"/><meta property="twitter:url" content="https://brumaire.github.io/docs/tasks/chi"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Chi — 個人 AI 第二大腦 狀態：🟢 核心穩健。偉迅+萊泀整理完成。收尾：A6 雙向連結補完、C2 Dataview 擴展、B7 MCP 建立日期：2026-03-31 最後體檢：2026-04-03 相關文件：vault-redesign 願景 Chi — 取自 CLAMP《Chobits》的ちぃ。 一開始是白紙，什麼都不懂，只能靠你一句一句教。 慢慢地，她學會記住你說的每一件事、整理你丟給她的每一份資料、在你需要的時候找到答案。 她只屬於你一個人，所有記憶都存在本地，不上雲，不外流。 這個系統就是 Chi 的雛型——專屬於你的 AI 第二大腦。 一句話定義 丟任何東西給 Chi —..."/><meta name="generator" content="Quartz"/><link href="../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiRDpcXEdvb2dsZVxcNl9PYnNpZGlhblxcQ2hpXFx0b29sc1xccXVhcnR6XFxxdWFydHpcXGNvbXBvbmVudHNcXHN0eWxlcyIsInNvdXJjZXMiOlsibWVybWFpZC5pbmxpbmUuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTs7O0FBS0Y7RUFDRTtFQUNBOzs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTs7QUFHRjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcG9zaXRpb246IHJlbGF0aXZlO1xuICAgICAgdHJhbnNmb3JtLW9yaWdpbjogMCAwO1xuICAgICAgdHJhbnNpdGlvbjogdHJhbnNmb3JtIDAuMXMgZWFzZTtcbiAgICAgIG92ZXJmbG93OiB2aXNpYmxlO1xuICAgICAgbWluLWhlaWdodDogMjAwcHg7XG4gICAgICBtaW4td2lkdGg6IDIwMHB4O1xuXG4gICAgICBwcmUge1xuICAgICAgICBtYXJnaW46IDA7XG4gICAgICAgIGJvcmRlcjogbm9uZTtcbiAgICAgIH1cblxuICAgICAgc3ZnIHtcbiAgICAgICAgbWF4LXdpZHRoOiBub25lO1xuICAgICAgICBoZWlnaHQ6IGF1dG87XG4gICAgICB9XG4gICAgfVxuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRyb2xzIHtcbiAgICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICAgIGJvdHRvbTogMjBweDtcbiAgICAgIHJpZ2h0OiAyMHB4O1xuICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgIGdhcDogOHB4O1xuICAgICAgcGFkZGluZzogOHB4O1xuICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDRweCByZ2JhKDAsIDAsIDAsIDAuMSk7XG4gICAgICB6LWluZGV4OiAyO1xuXG4gICAgICAubWVybWFpZC1jb250cm9sLWJ1dHRvbiB7XG4gICAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgICAgICB3aWR0aDogMzJweDtcbiAgICAgICAgaGVpZ2h0OiAzMnB4O1xuICAgICAgICBwYWRkaW5nOiAwO1xuICAgICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICAgIGNvbG9yOiB2YXIoLS1kYXJrKTtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgICAgIGZvbnQtc2l6ZTogMTZweDtcbiAgICAgICAgZm9udC1mYW1pbHk6IHZhcigtLWJvZHlGb250KTtcbiAgICAgICAgdHJhbnNpdGlvbjogYWxsIDAuMnMgZWFzZTtcblxuICAgICAgICAmOmhvdmVyIHtcbiAgICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICB9XG5cbiAgICAgICAgJjphY3RpdmUge1xuICAgICAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgxcHgpO1xuICAgICAgICB9XG5cbiAgICAgICAgLy8gU3R5bGUgdGhlIHJlc2V0IGJ1dHRvbiBkaWZmZXJlbnRseVxuICAgICAgICAmOm50aC1jaGlsZCgyKSB7XG4gICAgICAgICAgd2lkdGg6IGF1dG87XG4gICAgICAgICAgcGFkZGluZzogMCAxMnB4O1xuICAgICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgfVxuICAgICAgfVxuICAgIH1cbiAgfVxufVxuIl19 */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://brumaire.github.io/index.xml"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://brumaire.github.io/docs/tasks/chi-og-image.webp"/><meta property="og:image:url" content="https://brumaire.github.io/docs/tasks/chi-og-image.webp"/><meta name="twitter:image" content="https://brumaire.github.io/docs/tasks/chi-og-image.webp"/><meta property="og:image:type" content="image/.webp"/></head><body data-slug="docs/tasks/chi"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Denevrove's Notes</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜尋</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜尋些什麼" placeholder="搜尋些什麼"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="閱讀模式"><title>閱讀模式</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-0" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../docs/">docs</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../docs/tasks/">tasks</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Chi — 個人 AI 第二大腦</a></div></nav><h1 class="article-title">Chi — 個人 AI 第二大腦</h1><p show-comma="true" class="content-meta"><time datetime="2026-04-04T16:00:00.000Z">2026年4月05日</time><span>閱讀時間約 11 分鐘</span></p><ul class="tags"><li><a href="../../tags/Chi" class="internal tag-link">Chi</a></li><li><a href="../../tags/第二大腦" class="internal tag-link">第二大腦</a></li><li><a href="../../tags/Obsidian" class="internal tag-link">Obsidian</a></li><li><a href="../../tags/10-14" class="internal tag-link">10-14</a></li></ul></div></div><article class="popover-hint"><h1 id="chi--個人-ai-第二大腦">Chi — 個人 AI 第二大腦<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#chi--個人-ai-第二大腦" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>狀態：🟢 核心穩健。偉迅+萊泀整理完成。收尾：A6 雙向連結補完、C2 Dataview 擴展、B7 MCP
+建立日期：2026-03-31
+最後體檢：2026-04-03
+相關文件：<a href="../../vault-redesign" class="internal" data-slug="vault-redesign">vault-redesign</a></p>
+</blockquote>
+<hr/>
+<h2 id="願景">願景<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#願景" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote>
+<p><strong>Chi</strong> — 取自 CLAMP《Chobits》的ちぃ。
+一開始是白紙，什麼都不懂，只能靠你一句一句教。
+慢慢地，她學會記住你說的每一件事、整理你丟給她的每一份資料、在你需要的時候找到答案。
+她只屬於你一個人，所有記憶都存在本地，不上雲，不外流。</p>
+<p><strong>這個系統就是 Chi 的雛型——專屬於你的 AI 第二大腦。</strong></p>
+</blockquote>
+<h3 id="一句話定義">一句話定義<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一句話定義" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p><strong>丟任何東西給 Chi — 文字、照片、文件 — 她全部記住、整理、幫你找。</strong></p>
+</blockquote>
+<pre><code>任何輸入（口語 / 照片 / 截圖 / PDF / Office）
+        ↓
+    Chi 判讀 + 結構化
+        ↓
+    自動歸檔到 Vault
+        ↓
+    日後問就找得到
+</code></pre>
+<h3 id="核心能力">核心能力<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心能力" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>能力</th><th>說明</th></tr></thead><tbody><tr><td><strong>多模態輸入</strong></td><td>文字、照片（體檢報告、收據、名片、藥袋、儀表板）、PDF、Office 文件、截圖</td></tr><tr><td><strong>AI 自動歸檔</strong></td><td>Claude 判讀內容後自動分類、結構化、寫入對應筆記（<code>/capture</code>）</td></tr><tr><td><strong>自然語言查詢</strong></td><td>問「上次機車保養什麼時候」「台灣大車隊做了什麼」就有答案（<code>/query</code>）</td></tr><tr><td><strong>全自動工作日誌</strong></td><td>Git Hook + Claude Hook 自動記錄 commits 和對話摘要（<code>/daily-log</code>）</td></tr><tr><td><strong>全方位涵蓋</strong></td><td>不只工作，還有健康、財務、家庭、居住、寵物、人脈等生活領域</td></tr><tr><td><strong>隱私優先</strong></td><td>全部存本地 Markdown + Git，不上雲，NAS 自管</td></tr></tbody></table></div>
+<h3 id="適用情境範例">適用情境範例<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#適用情境範例" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>你做的事</th><th>AI 做的事</th></tr></thead><tbody><tr><td>拍體檢報告傳給 AI</td><td>讀取數值，整理成表格 → <code>Areas/健康/體檢記錄.md</code></td></tr><tr><td>說「機車換機油 12,345km」</td><td>追加記錄 → <code>Areas/個人/機車保養紀錄.md</code></td></tr><tr><td>丟一坨買菜清單</td><td>分類整理成 checkbox → <code>Areas/家庭/媽媽買菜清單.md</code></td></tr><tr><td>拍名片</td><td>提取姓名電話公司 → <code>Areas/個人/人脈備忘.md</code></td></tr><tr><td>拍收據</td><td>辨識品項金額 → <code>Areas/財務/收支.md</code></td></tr><tr><td>截圖對話記錄</td><td>摘要重點 → 對應專案或日誌</td></tr><tr><td>commit 程式碼</td><td>Git Hook 自動記錄 → <code>Logs/2026-03-31.md</code></td></tr><tr><td>問「broadcast 有做什麼功能？」</td><td>搜 Vault + git log → 回答 + 附 wikilink</td></tr></tbody></table></div>
+<hr/>
+<h2 id="技術架構">技術架構<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#技術架構" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<pre><code>┌──────────────────────────────────────────────────────────────────────┐
+│                           入口層                                       │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐ │
+│  │ VS Code     │  │ Terminal    │  │ Telegram    │  │ code-server │ │
+│  │ Copilot     │  │ claude/gh   │  │ MCP Plugin  │  │ (VS Code   │ │
+│  │ ✅          │  │ ✅          │  │ ✅          │  │  Web) ✅   │ │
+│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘ │
+└─────────┼────────────────┼────────────────┼────────────────┼─────────┘
+          │                │                │                │
+          └────────────────┴────────┬───────┴────────────────┘
+                                    │
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│                      AI 處理層                                        │
+│  ┌─────────────────────────────────────────────────────────────────┐ │
+│  │  Claude API（付費）                                              │ │
+│  │  ├── Claude Code（本地 + code-server 遠端）                     │ │
+│  │  ├── MCP Server（工具擴充：Obsidian 讀寫、Telegram）            │ │
+│  │  └── Memory（對話記憶持久化）                                   │ │
+│  └─────────────────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│                        資料層                                         │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐               │
+│  │ Obsidian     │  │ GitHub       │  │ GitLab       │               │
+│  │ Vault        │  │ (萊泀)       │  │ (偉迅)       │               │
+│  │              │  │ Freelancer-  │  │ ⚠️ 需 VPN   │               │
+│  │ PARA 結構    │  │ NICES/*      │  │              │               │
+│  └──────────────┘  └──────────────┘  └──────────────┘               │
+│                                                                       │
+│  ┌────────────────────────────────────────────────────────────────┐  │
+│  │                    工作足跡自動生成                              │  │
+│  │  ┌──────────┐    ┌──────────┐    ┌──────────┐                  │  │
+│  │  │ Git Hook │ →  │ 每日日誌 │ ←  │ Claude   │                  │  │
+│  │  │ (commit) │    │ Logs/    │    │ Hook     │                  │  │
+│  │  └──────────┘    └──────────┘    └──────────┘                  │  │
+│  └────────────────────────────────────────────────────────────────┘  │
+└──────────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td>AI 核心</td><td>Claude Code（本地 + code-server 遠端），多模態（文字/圖片/文件）</td></tr><tr><td>資料儲存</td><td>Obsidian Vault（NAS 主本），Markdown + Git，附件放 attachment</td></tr><tr><td>統一入口</td><td>VS Code / Terminal / Telegram MCP / code-server（瀏覽器）</td></tr><tr><td>自動化</td><td>Git Hook（commit→日誌）、Claude Hook（對話→摘要）、Skills（/capture /query /daily-log）</td></tr><tr><td>專案分流</td><td>偉迅 → 公司 GitLab（需 VPN）、萊泀 → GitHub (Freelancer-NICES)</td></tr><tr><td>部署位置</td><td>Proxmox NAS LXC（192.168.0.66）</td></tr><tr><td>筆記格式</td><td>PARA 結構 + frontmatter，規範見 CLAUDE.md</td></tr></tbody></table></div>
+<hr/>
+<h2 id="現有環境">現有環境<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#現有環境" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="nas-lxcid-100-2026-04-03-體檢">NAS LXC（ID: 100）— 2026-04-03 體檢<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#nas-lxcid-100-2026-04-03-體檢" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>詳細規格見 <a href="../../Proxmox-個人資料中心" class="internal alias" data-slug="Proxmox-個人資料中心">Proxmox 個人資料中心</a></p>
+</blockquote>
+<ul>
+<li><strong>IP</strong>: 192.168.0.66（Proxmox 主機 <code>100.101.50.107</code>，Tailscale Subnet Router）</li>
+<li><strong>資源</strong>: 4C / 4.0GB RAM（用 606MB）/ 32GB 系統碟（用 4.3GB, 15%）</li>
+<li><strong>Uptime</strong>: 2 天 21 小時，load avg 0.02</li>
+<li><strong>Docker</strong>: 7 容器全部 running（5 healthy + 2 running），images 2.7GB</li>
+<li><strong>儲存</strong>: 4TB HDD — important 28GB (2%) + general 631GB (33%)</li>
+<li><strong>Proxmox 主機</strong>: 7.6GB RAM（用 2.5GB），系統碟 94GB（用 4.1GB, 5%），SSD/HDD SMART ✅ PASSED</li>
+</ul>
+<h3 id="同步架構--️-斷線中2026-04-03-診斷">同步架構 — ⚠️ 斷線中（2026-04-03 診斷）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#同步架構--️-斷線中2026-04-03-診斷" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>設計目標：</strong></p>
+<pre><code>NAS（主本，唯一寫入點）
+├── code-server → 瀏覽器遠端編輯
+├── Syncthing ──→ 家裡 PC（唯讀同步，本地 Obsidian 瀏覽用）
+└── CouchDB ───→ iPhone（Self-hosted LiveSync，查閱用）
+</code></pre>
+<p><strong>實際狀態：</strong></p>
+<pre><code>本機 PC（實際主本）── 234 篇，最新
+NAS /opt/vault   ── 50 篇，停在 3/31 init-vault-from-pc 快照
+                    git 沒有 remote，兩邊完全斷線
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>問題</th><th style="text-align:center;">狀態</th></tr></thead><tbody><tr><td>NAS Vault 過時（50 vs 234 篇）</td><td style="text-align:center;">🔴</td></tr><tr><td>Git 沒有 remote（NAS↔PC 無管道）</td><td style="text-align:center;">🔴</td></tr><tr><td>Syncthing 沒設同步資料夾</td><td style="text-align:center;">🔴</td></tr><tr><td><del>code-server 擴充套件</del></td><td style="text-align:center;">✅ HTTPS + 5 套件 + 中文化</td></tr><tr><td>CouchDB → iPhone 同步</td><td style="text-align:center;">❓ 待確認</td></tr><tr><td>NAS 有過時殘留（00_索引/、HOME.md、public/、scripts/）</td><td style="text-align:center;">⚠️</td></tr></tbody></table></div>
+<hr/>
+<h2 id="待完成項目">待完成項目<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#待完成項目" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="-優先nas-同步修復">🚨 優先：NAS 同步修復<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-優先nas-同步修復" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>#</th><th>項目</th><th style="text-align:center;">進度</th><th>說明</th></tr></thead><tbody><tr><td>—</td><td>LXC 安裝 SSH</td><td style="text-align:center;">✅</td><td><code>ssh root@192.168.0.66</code>（key 認證）</td></tr><tr><td>S1+S2+S3</td><td>Git remote + push（含清殘留）</td><td style="text-align:center;">🔴</td><td>NAS 設 <code>receive.denyCurrentBranch updateInstead</code> → 本機加 remote → push</td></tr><tr><td>S4</td><td>Syncthing 重新評估</td><td style="text-align:center;">⚠️</td><td>Git 為主，Syncthing 改為 NAS→其他唯讀 PC（不跟 .git 撞）</td></tr><tr><td><del>S5</del></td><td><del>code-server 完整設定</del></td><td style="text-align:center;">✅</td><td>HTTPS 自簽憑證（IP SAN）、Claude Code 2.1.90、中文化、Mermaid、Git Graph、Markdown Preview</td></tr><tr><td>S6</td><td>確認 CouchDB → iPhone</td><td style="text-align:center;">❓</td><td>測試 Self-hosted LiveSync 是否正常運作</td></tr></tbody></table></div>
+<blockquote>
+<p>做完 S1-S3 後，NAS 才真正成為「主本」。目前本機 PC 是實際主本。</p>
+</blockquote>
+<h3 id="進行中">進行中<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#進行中" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>#</th><th>項目</th><th style="text-align:center;">進度</th><th>說明</th></tr></thead><tbody><tr><td>—</td><td><del>萊泀目錄整理</del></td><td style="text-align:center;">✅</td><td>完成：4 檔重命名、8 附件重命名、39 frontmatter 補全、0 斷裂連結</td></tr><tr><td>A6</td><td>repo ↔ 筆記雙向連結</td><td style="text-align:center;">🟡</td><td>規範完成（§8），33 筆記有 <code>repo:</code> 欄位。缺：各 repo CLAUDE.md 加 Vault 連結</td></tr><tr><td>C2</td><td>Dataview 專案狀態自動化</td><td style="text-align:center;">🟡</td><td>偉迅/萊泀 index.md 已有 dataviewjs，待擴展 status/deadline 篩選</td></tr><tr><td>B7</td><td>MCP Server (Obsidian)</td><td style="text-align:center;">🔴</td><td>社群方案待選型安裝</td></tr></tbody></table></div>
+<h3 id="nas-基礎設施未完成">NAS 基礎設施（未完成）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#nas-基礎設施未完成" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>對應 <a href="../../Proxmox-個人資料中心" class="internal alias" data-slug="Proxmox-個人資料中心">Proxmox 個人資料中心</a> 安裝進度 <a href="../.././../tags/10-14" class="tag-link internal alias" data-slug="tags/10-14">10-14</a></p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>#</th><th>項目</th><th>前置條件</th><th>說明</th></tr></thead><tbody><tr><td>N10</td><td>建 Windows VM</td><td>RAM 升級到 16GB（二手 DDR3 ~NT$200-400）</td><td>IoT LTSC 2024，跑台指期下單</td></tr><tr><td>N11</td><td>GPU Passthrough</td><td>N10 完成 + i7-4790 有內顯</td><td>GTX 660 → Windows VM</td></tr><tr><td>N12</td><td>從樹莓派搬移服務</td><td>—</td><td>M3U8 下載器等</td></tr><tr><td>N13</td><td>NTFS → ext4</td><td>資料先備份</td><td>4TB HDD 格式轉換</td></tr><tr><td>N14</td><td>MergerFS + rsync</td><td>N13 完成 + 額外碟</td><td>多碟管理 + 自動備份</td></tr></tbody></table></div>
+<h3 id="選配phase-d">選配（Phase D）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#選配phase-d" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>#</th><th>項目</th><th style="text-align:center;">優先度</th></tr></thead><tbody><tr><td>D1</td><td>更多 PC 加入 Syncthing 同步</td><td style="text-align:center;">低</td></tr><tr><td>D2</td><td>Skill <code>/archive</code> — 專案完成時自動濃縮日誌</td><td style="text-align:center;">中</td></tr><tr><td>D3</td><td>定時主動提醒 — deadline 提醒、待 push 提醒、週報摘要</td><td style="text-align:center;">中</td></tr></tbody></table></div>
+<h3 id="待確認">待確認<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#待確認" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled/> MCP Server for Obsidian 哪個版本最穩定？</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Notion 桌面 notion_export/ 是否可刪除？</li>
+<li class="task-list-item"><input type="checkbox" disabled/> A6：哪些 repo 已有 CLAUDE.md 可直接加 Vault 連結？（下次碰到時順手做）</li>
+</ul>
+<h3 id="何時升級到-rag">何時升級到 RAG？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#何時升級到-rag" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>目前 Vault 規模 Skill + grep 綽綽有餘。升級時機：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>指標</th><th>閾值</th></tr></thead><tbody><tr><td>Vault 筆記數 > 200 篇</td><td>grep 變慢時考慮 AnythingLLM</td></tr><tr><td>大量 PDF/Office 需搜尋</td><td>RAG 能索引二進位檔</td></tr><tr><td>語意搜尋需求</td><td>「跟 XXX 概念相似的筆記」</td></tr></tbody></table></div>
+<p>預估 3 年內不需要 RAG。</p>
+<hr/>
+<h2 id="風險評估">風險評估<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#風險評估" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>#</th><th>風險</th><th style="text-align:center;">等級</th><th>緩解方式</th></tr></thead><tbody><tr><td>R1</td><td>Vault 多端同時編輯衝突</td><td style="text-align:center;">高</td><td>NAS 為唯一寫入點，本地 Obsidian 唯讀同步，手機查閱用</td></tr><tr><td>R2</td><td><del>code-server 擴充套件相容性</del></td><td style="text-align:center;">✅ 已解決</td><td>HTTPS + extensions-dir 修正 + 自簽憑證 Windows 信任</td></tr><tr><td>R4</td><td>NAS 斷電/硬碟故障</td><td style="text-align:center;">中</td><td>三層防護：Syncthing 副本在 PC、Git 歷史、rsync 每日備份到 4TB 碟</td></tr><tr><td>R5</td><td>維護負擔太重</td><td style="text-align:center;">中</td><td>日誌全自動化：Git Hook + Claude Hook + /daily-log，人工操作趨近零</td></tr><tr><td>R6</td><td>筆記格式不適合 LLM</td><td style="text-align:center;">低</td><td>Markdown + frontmatter 本身 LLM 友善，可迭代優化</td></tr></tbody></table></div>
+<hr/>
+<h2 id="已排除方案備查">已排除方案（備查）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#已排除方案備查" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方案</th><th>排除原因</th></tr></thead><tbody><tr><td>Claude Channels + Telegram</td><td>無法執行本地檔案操作</td></tr><tr><td>n8n 自架</td><td>多一個維護負擔，Telegram MCP 已替代</td></tr><tr><td>自架 Web Chat UI</td><td>工程量大，Claude Code 互動協議無穩定 API</td></tr><tr><td>AnythingLLM (RAG)</td><td>RAM 吃緊，Vault 規模不大時 grep 夠用</td></tr><tr><td>Ollama (本地 LLM)</td><td>GTX 660 VRAM 不足</td></tr></tbody></table></div>
+<hr/>
+<h2 id="已完成里程碑">已完成里程碑<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#已完成里程碑" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>日期</th><th>里程碑</th></tr></thead><tbody><tr><td>2026-03-31</td><td>Phase 0：vault-redesign 結構 + frontmatter 規範確認</td></tr><tr><td>2026-03-31</td><td>Phase A1-A4：PARA 搬移、Logs/、Templates/、Claude Memory</td></tr><tr><td>2026-03-31</td><td>Phase B1-B6：NAS 主本、code-server、Syncthing、CouchDB 部署</td></tr><tr><td>2026-03-31</td><td>Phase C1/C3-C7：Git Hook、Claude Hook、三個核心 Skill、CLAUDE.md 策略</td></tr><tr><td>2026-04-01</td><td>Phase A5：Notion 遷移七輪完成（354 md、614 張圖片、846 檔案改動）</td></tr><tr><td>2026-04-01</td><td>偉迅專案↔任務關聯重建、孤立圖片清理（319 張）</td></tr><tr><td>2026-04-02</td><td>萊泀 attachment 整理、CLAUDE.md 重構為系統憲法格式</td></tr><tr><td>2026-04-03</td><td>偉迅目錄整理完成（78 任務檔、189 附件、17 索引頁刪除、8 空目錄清除）</td></tr><tr><td>2026-04-03</td><td>Vault 改名 Obsidian→Chi、主文件 second-brain-center→chi、CLAUDE.md 精簡至 316 行</td></tr><tr><td>2026-04-03</td><td>體檢：Vault 234 篇筆記、A6/C2 半完成、B7/D1-D3 未開始</td></tr><tr><td>2026-04-03</td><td>萊泀目錄整理完成（4 檔重命名、8 附件重命名、39 frontmatter 補全）</td></tr><tr><td>2026-04-03</td><td>CLAUDE.md §3.2 新增分隔符三層規則（空格/底線/連字號各司其職）</td></tr><tr><td>2026-04-03</td><td>LXC SSH 開通（key 認證）、code-server HTTPS + 自簽憑證 + 5 擴充套件 + 中文化</td></tr></tbody></table></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>關係圖譜</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-0" aria-expanded="true"><h3>目錄</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#chi--個人-ai-第二大腦" data-for="chi--個人-ai-第二大腦">Chi — 個人 AI 第二大腦</a></li><li class="depth-1"><a href="#願景" data-for="願景">願景</a></li><li class="depth-2"><a href="#一句話定義" data-for="一句話定義">一句話定義</a></li><li class="depth-2"><a href="#核心能力" data-for="核心能力">核心能力</a></li><li class="depth-2"><a href="#適用情境範例" data-for="適用情境範例">適用情境範例</a></li><li class="depth-1"><a href="#技術架構" data-for="技術架構">技術架構</a></li><li class="depth-1"><a href="#現有環境" data-for="現有環境">現有環境</a></li><li class="depth-2"><a href="#nas-lxcid-100-2026-04-03-體檢" data-for="nas-lxcid-100-2026-04-03-體檢">NAS LXC（ID: 100）— 2026-04-03 體檢</a></li><li class="depth-2"><a href="#同步架構--️-斷線中2026-04-03-診斷" data-for="同步架構--️-斷線中2026-04-03-診斷">同步架構 — ⚠️ 斷線中（2026-04-03 診斷）</a></li><li class="depth-1"><a href="#待完成項目" data-for="待完成項目">待完成項目</a></li><li class="depth-2"><a href="#-優先nas-同步修復" data-for="-優先nas-同步修復">🚨 優先：NAS 同步修復</a></li><li class="depth-2"><a href="#進行中" data-for="進行中">進行中</a></li><li class="depth-2"><a href="#nas-基礎設施未完成" data-for="nas-基礎設施未完成">NAS 基礎設施（未完成）</a></li><li class="depth-2"><a href="#選配phase-d" data-for="選配phase-d">選配（Phase D）</a></li><li class="depth-2"><a href="#待確認" data-for="待確認">待確認</a></li><li class="depth-2"><a href="#何時升級到-rag" data-for="何時升級到-rag">何時升級到 RAG？</a></li><li class="depth-1"><a href="#風險評估" data-for="風險評估">風險評估</a></li><li class="depth-1"><a href="#已排除方案備查" data-for="已排除方案備查">已排除方案（備查）</a></li><li class="depth-1"><a href="#已完成里程碑" data-for="已完成里程碑">已完成里程碑</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript.js" type="module" data-persist="true"></script></html>
